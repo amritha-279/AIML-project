@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Welcome, {{ user_name }}!</h2>
+
+  <h3>Your Current Study Plan</h3>
+  <p><strong>Topic:</strong> {{ profile.topic }}</p>
+  <p><strong>Level:</strong> {{ profile.level }}</p>
+  <p><strong>Study Hours:</strong> {{ profile.hours }}</p>
+
+  <hr>
+
+  <h4>YouTube Resources:</h4>
+  <ul>
+    {% for vid in resources.youtube %}
+      <li><a href="{{ vid.link }}" target="_blank">{{ vid.title }}</a></li>
+    {% else %}
+      <li>No YouTube videos found.</li>
+    {% endfor %}
+  </ul>
+
+  <h4>Books:</h4>
+  <ul>
+    {% for book in resources.books %}
+      <li><a href="{{ book.preview }}" target="_blank">{{ book.title }}</a></li>
+    {% else %}
+      <li>No books found.</li>
+    {% endfor %}
+  </ul>
+
+  <h4>Quizzes:</h4>
+  <ul>
+    {% for quiz in resources.quizzes %}
+      <li><a href="{{ quiz.url }}" target="_blank">{{ quiz.name }}</a></li>
+    {% else %}
+      <li>No quizzes found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

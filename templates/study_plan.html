@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Create Your Study Plan</h2>
+
+  <form method="POST">
+    <label for="subject">Select Subject:</label>
+    <select name="subject" id="subject" required>
+      {% for subject in subjects %}
+        <option value="{{ subject }}">{{ subject }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="hours">Available Hours per Week:</label>
+    <input type="number" name="hours" step="0.5" min="0" required>
+
+    <label for="grade">Your Last Grade (0-100):</label>
+    <input type="number" name="grade" step="1" min="0" max="100" required>
+
+    <label for="interest">Interest Level:</label>
+    <select name="interest" id="interest" required>
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate">Intermediate</option>
+      <option value="Advanced">Advanced</option>
+    </select>
+
+    <button type="submit">Generate Plan</button>
+  </form>
+
+  {% if predicted_level %}
+    <h3>Predicted Level: {{ predicted_level }}</h3>
+
+    <h4>Recommended YouTube Videos:</h4>
+    <ul>
+      {% for video in videos %}
+        <li><a href="{{ video.link }}" target="_blank">{{ video.title }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <h4>Recommended Books:</h4>
+    <ul>
+      {% for book in books %}
+        <li><a href="{{ book.preview }}" target="_blank">{{ book.title }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <h4>Recommended Quizzes:</h4>
+    <ul>
+      {% for quiz in quizzes %}
+        <li><a href="{{ quiz.url }}" target="_blank">{{ quiz.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}
